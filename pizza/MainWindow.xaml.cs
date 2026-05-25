@@ -85,7 +85,7 @@ namespace pizza
                 return "Вода";
         }
 
-        private int UpdateTotal()
+        private void UpdateTotal()
         {
             int pizzaPrice = GetPizzaPrice();
             int quantity = GetQuantity();
@@ -112,7 +112,7 @@ namespace pizza
             int quantity = GetQuantity();
             if (quantity < 10)
             {
-                Quantitytb.Text = (quantity - 1).ToString();
+                Quantitytb.Text = (quantity + 1).ToString();
                 UpdateTotal();
             }
         }
@@ -132,12 +132,14 @@ namespace pizza
             string drinkName = GetDrinkName();
             int total = (GetPizzaPrice() * quat) + GetDrinkPrice();
 
-            string message = "ВАШ ЗАКАЗ\n" + 
-                            $"Пицца: {pizzaName}, {quat} шт. \n" +
-                            $"напиток: {drinkName}\n" + 
-                            $"Сумма: {total}\n" +
-                            "Спасибо за заказ";
-                            
+            string message = "ВАШ ЗАКАЗ\n" +
+                            $"Пицца: {pizzaName}, {quat} шт.\n" +
+                            $"Напиток: {drinkName}\n" +
+                            $"Сумма {total} руб.\n" +
+                            $"Спасибо за заказ";
+            MessageBox.Show(message, "Заказ оформлен", MessageBoxButton.OK, MessageBoxImage.Information);
+            ResetAll();
+
         }
 
         private void ReserBtn_Click(object sender, RoutedEventArgs e)
